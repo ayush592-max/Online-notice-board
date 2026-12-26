@@ -1,35 +1,33 @@
-# Online Notice Board — KNIT Sultanpur
-MCA mini project, based on the supplied report. Static frontend on Vercel + Supabase Auth/Postgres backend. No PHP or XAMPP needed. Students browse without login; only designated administrators can manage notices.
+# KNIT Sultanpur · MCA Campus Portal
 
-## 1. Set up Supabase
-1. Create a project at https://supabase.com and wait for it to be ready.
-2. Open SQL Editor, paste the entire `setup.sql`, and run it. This creates tables and row-level security policies.
-3. In Authentication > Users, create a user with your own email and a strong password. If offered, auto-confirm the user. Do not use a real shared password. Copy the user's UUID.
-4. In SQL Editor run the following, replacing the UUID (keep the quotes):
-   `insert into public.admins (user_id) values ('PASTE-USER-UUID-HERE');`
-5. In Project Settings > API (or Connect), copy the project URL and publishable key (legacy anon key also works). Edit `config.js` with these values. NEVER use a secret or service_role key in the browser or GitHub.
+A responsive college-style campus information portal with a public notice board and a protected administrator dashboard. Built with HTML, CSS and JavaScript, using the existing Supabase Auth/Postgres backend. Deployable as a static site on Vercel.
 
-## 2. Deploy
-1. Extract the ZIP. Upload the contents of the folder to a new GitHub repository, including index.html at the repository root.
-2. In Vercel, Add New > Project, import the repository. Select Other as framework preset, no build command, and deploy. The root directory should contain index.html. No environment variables needed for this static version.
-3. Open the Vercel URL. Admin Login uses the email/password created above. If using a custom domain, no special redirect is needed for password login.
-4. Add a notice, choose Published and dates covering today, save, then open Student Board. Search and filter. Test editing, draft and deletion. Date visibility is enforced by the database using its current date (UTC); client dates use local time, so near midnight allow for timezone differences.
+## Important before deploying this upgraded version
 
-## 3. Suggested demo
-- Show student board, search and category filter.
-- Sign in as admin, create a notice with title, description, category and dates.
-- Show the notice on the student board, edit it, then delete with confirmation.
-- Create a draft and show it is not on the student board.
-- Try an invalid login and empty title. Test expiry with a past date range.
-- Record actual test outcomes and screenshots for chapter 5 of your report. No tests have been executed against your Supabase project yet.
+Your existing Supabase project, database tables, administrator account and saved notices remain the same. **Do not run `setup.sql` again** if you have already run it successfully and your existing website is working.
 
-## 4. Troubleshooting
-- Setup required: replace placeholders in config.js and redeploy.
-- Login denied: check user is confirmed and UUID is in admins. Check email/password.
-- No notices: publish a notice with dates covering today; drafts and expired notices are hidden.
-- Network error: check internet, Supabase project status and browser console. The Supabase JS library loads from jsDelivr; internet is required.
-- Changes not visible: refresh the page or click Student Board. This is not a realtime subscription.
-- To remove admin rights: delete the user's row from public.admins in SQL Editor.
+1. Open `config.js` and copy in the exact working Supabase project URL and public publishable/anon key from your currently working website's `config.js`.
+2. The URL must be the project base URL, for example `https://YOUR-PROJECT.supabase.co` — do not add `/rest/v1`.
+3. Never use a `service_role` or secret key in browser code.
+4. Upload the contents of the `noticeboard` folder to the GitHub repository connected to Vercel, replacing the old site files. Ensure `index.html` is at the repository root. Commit and push; Vercel should redeploy automatically.
 
-## 5. Project notes
-Frontend: HTML, CSS, JavaScript. Backend: Supabase hosted Postgres and Auth (not PHP/MySQL). Authorization is enforced by database row-level security. Update your report's suggested technology stack and reference list to match the actual implementation. This is an academic prototype; production deployment needs additional review, monitoring and operational controls.
+## Included
+
+- College-style homepage branded **KNIT Sultanpur · MCA**.
+- Responsive layout for mobile and desktop.
+- Public notice board with live Supabase notices, search and category filtering.
+- Academic information, portal introduction and campus bulletin sections.
+- Admin login using the existing Supabase Auth account.
+- Admin dashboard to create, edit, publish, draft and delete notices.
+
+## Existing backend compatibility
+
+This frontend uses the existing `public.notices` and `public.admins` tables and the current Supabase RLS policies. Existing notices are not copied into the ZIP; they remain in your Supabase database and will load after the correct `config.js` values are added. Students can browse public notices without login. The current database does not include student accounts or a student login/dashboard, so those are not represented as working features.
+
+## Troubleshooting
+
+- **Setup required:** check that `config.js` contains your working project URL and public key.
+- **Invalid URL:** remove `/rest/v1` from the URL.
+- **No notices:** check that a notice is published and today's date falls between its publish and expiry dates.
+- **Admin login denied:** confirm the Auth user is listed in `public.admins`.
+- **Changes not visible:** confirm the Vercel deployment completed, then hard-refresh the page.
