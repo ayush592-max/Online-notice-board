@@ -31,3 +31,12 @@ This frontend uses the existing `public.notices` and `public.admins` tables and 
 - **No notices:** check that a notice is published and today's date falls between its publish and expiry dates.
 - **Admin login denied:** confirm the Auth user is listed in `public.admins`.
 - **Changes not visible:** confirm the Vercel deployment completed, then hard-refresh the page.
+
+
+## Stage 1 update (December 2026)
+
+- Improved the admin dashboard with live totals for all notices, published notices, drafts and expired published notices.
+- Improved empty states, card hover feedback, error-message styling and reduced-motion accessibility.
+- Hardened frontend navigation visibility and improved refresh behavior after notice edits/deletions.
+- Kept the existing HTML/CSS/JavaScript stack, Supabase table names, authentication flow and database schema.
+- No database migration is required for Stage 1.
